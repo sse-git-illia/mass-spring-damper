@@ -62,7 +62,9 @@ def load_config(path):
 def build_time_grid(duration, output_step):
     """Return sample times from 0 to duration (inclusive) spaced by output_step."""
     times = np.arange(0.0, duration, output_step)
-    if times.size == 0 or duration - times[-1] > 1e-9 * max(1.0, duration):
+    if times.size == 0:
+        return np.array([0.0, duration])
+    if times.size == 1 or duration - times[-1] > 1e-9 * max(1.0, duration):
         times = np.append(times, duration)
     else:
         times[-1] = duration

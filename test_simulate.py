@@ -70,6 +70,21 @@ def test_missing_and_non_object_config_are_rejected(tmp_path):
         simulate.load_config(path)
 
 
+@pytest.mark.parametrize(
+    ("duration", "output_step"),
+    [
+        (1e-10, 1.0),
+        (1e-12, 1.0),
+        (1e-10, 1e-10),
+        (1.0, 1.0),
+    ],
+)
+def test_time_grid_preserves_zero_and_final_duration(duration, output_step):
+    times = simulate.build_time_grid(duration, output_step)
+
+    np.testing.assert_array_equal(times, [0.0, duration])
+
+
 def test_equilibrium_stays_at_rest(tmp_path):
     path = write_config(
         tmp_path,
